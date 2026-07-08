@@ -29,12 +29,12 @@ export default function Impact() {
         <svg viewBox="0 0 700 190" className="h-auto w-full">
           <defs>
             <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#8b5cf6" />
-              <stop offset="100%" stopColor="#22d3ee" />
+              <stop offset="0%" stopColor="#3DDC84" />
+              <stop offset="100%" stopColor="#7FE8B0" />
             </linearGradient>
             <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="rgba(139,92,246,0.35)" />
-              <stop offset="100%" stopColor="rgba(139,92,246,0)" />
+              <stop offset="0%" stopColor="rgba(61,220,132,0.30)" />
+              <stop offset="100%" stopColor="rgba(61,220,132,0)" />
             </linearGradient>
           </defs>
           <polygon points={`30,170 ${pts} 670,170`} fill="url(#area)" />
@@ -45,7 +45,7 @@ export default function Impact() {
               cx={(i / (adoption.length - 1)) * 640 + 30}
               cy={170 - (v / max) * 140}
               r="3.5"
-              fill="#22d3ee"
+              fill="#3DDC84"
             />
           ))}
         </svg>

@@ -2,10 +2,10 @@ import { Badge, PageHead } from "../../components/Ui";
 import { graphEdges, graphNodes } from "../../data/brain";
 
 const fill: Record<string, string> = {
-  person: "#22d3ee",
-  theme: "#a78bfa",
-  artifact: "#f59e0b",
-  decision: "#34d399",
+  person: "#5B8DEF",
+  theme: "#B48EF5",
+  artifact: "#D9A406",
+  decision: "#3DDC84",
 };
 
 export default function Graph() {
