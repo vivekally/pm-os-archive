@@ -14,8 +14,8 @@ export default function Health() {
     <div>
       <PageHead
         title="Context Health"
-        sub="Skills are only as good as the context they read. Keep these files fresh and every output improves."
-        right={<Badge tone="green">Phase 1 · Free</Badge>}
+        sub="Context rots — everyone's does. PM OS flags drift the day it appears, and shows you which claim a new interview just contradicted."
+        right={<Badge tone="green">Free to start</Badge>}
       />
 
       <div className="glass mb-6 flex items-center gap-6 p-6">
@@ -52,13 +52,13 @@ export default function Health() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-xl">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-white">This is where PM Brain comes in</span>
-              <Badge tone="amber">paid add-on</Badge>
+              <span className="font-bold text-white">Drift, caught the day it appears</span>
+              <Badge tone="amber">Pro</Badge>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
-              With the Brain enabled, context files stop going stale: interviews, meetings
-              and threads are auto-summarized and distilled into your knowledge base, and
-              drift like this gets flagged the day it appears.
+              The Brain auto-summarizes interviews, meetings and threads into your
+              knowledge base and flags a claim the day a new source contradicts it —
+              like personas.md above. No file-tending required.
             </p>
           </div>
           <Link

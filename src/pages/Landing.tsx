@@ -1,64 +1,23 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { prepare, layout } from "../lib/pretext";
+import EmailCapture from "../components/EmailCapture";
+import { GITHUB_URL } from "../config";
 import "../landing.css";
 
-// Workbench B landing — ported 1:1 from the finalized design artifact
+// Workbench B landing — ported from the finalized design artifact
 // (designs/final-landing-20260707/finalized.html). Markup and class names
-// match the artifact so landing.css applies verbatim.
-
-function usePretext() {
-  useEffect(() => {
-    let disposed = false;
-    const observers: Array<ResizeObserver | MutationObserver> = [];
-    (async () => {
-      await document.fonts.ready;
-      if (disposed) return;
-      const els = Array.from(
-        document.querySelectorAll<HTMLElement>('[data-pretext="true"]')
-      );
-      const prepared = new Map<HTMLElement, unknown>();
-      const measure = (el: HTMLElement) =>
-        prepare(el.textContent ?? "", getComputedStyle(el).font);
-      els.forEach((el) => prepared.set(el, measure(el)));
-      const relayout = () => {
-        prepared.forEach((handle, el) => {
-          const lh = parseFloat(getComputedStyle(el).lineHeight);
-          if (el.clientWidth > 0 && lh > 0) {
-            el.style.height = `${layout(handle, el.clientWidth, lh).height}px`;
-          }
-        });
-      };
-      const ro = new ResizeObserver(relayout);
-      ro.observe(document.body);
-      observers.push(ro);
-      relayout();
-      els.forEach((el) => {
-        if (el.isContentEditable) {
-          const mo = new MutationObserver(() => {
-            prepared.set(el, measure(el));
-            relayout();
-          });
-          mo.observe(el, { characterData: true, subtree: true, childList: true });
-          observers.push(mo);
-        }
-      });
-    })();
-    return () => {
-      disposed = true;
-      observers.forEach((o) => o.disconnect());
-    };
-  }, []);
-}
+// match the artifact so landing.css applies verbatim. The artifact's
+// pretext height-measurement + contentEditable headline demo was removed
+// during the 2026-07 copy rework: it pinned headings to a measured height,
+// which clipped/overlapped once headline lengths changed.
 
 const protoTabs = [
-  { id: "p1", label: "Phase 1 · Skill Runner" },
-  { id: "p2", label: "Phase 2 · Ask the Brain" },
-  { id: "p3", label: "Phase 3 · Company Brain" },
+  { id: "p1", label: "Skill Runner" },
+  { id: "p2", label: "Ask the Brain" },
+  { id: "p3", label: "Company Brain" },
 ];
 
 export default function Landing() {
-  usePretext();
   const [tab, setTab] = useState(0);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -80,7 +39,7 @@ export default function Landing() {
             pm<span>-</span>os<span>.app</span>
           </a>
           <nav className="nav-links" aria-label="Primary">
-            <a href="#phases">The 3 phases</a>
+            <a href="#phases">What you get</a>
             <a href="#brain">The Brain</a>
             <a href="#skills">Skills</a>
             <a href="#how">How it works</a>
@@ -94,44 +53,38 @@ export default function Landing() {
       <main>
         {/* HERO */}
         <section className="hero" aria-labelledby="hero-h">
-          <div className="hero-label">PM OS &middot; Clickable prototype live</div>
-          <h1
-            className="hero-head"
-            id="hero-h"
-            data-pretext="true"
-            contentEditable
-            suppressContentEditableWarning
-            spellCheck={false}
-          >
-            The operating system for <em>product teams</em>.
+          <div className="hero-label">PM OS &middot; Research preview &middot; live</div>
+          <h1 className="hero-head" id="hero-h">
+            The AI that <em>remembers</em> your product decisions.
           </h1>
           <p className="hero-sub">
-            Your AI knows nothing about your product. PM OS fixes that:{" "}
-            <strong>context, skills, workflows and automation</strong> for every PM,
-            plus a <strong>second brain</strong> that remembers what your team learns.
-            Onboard in minutes. Compound forever.
+            Your AI knows nothing about your product. PM OS gives it a{" "}
+            <strong>memory</strong>: every interview, decision and metric, tagged with
+            where it came from &mdash; so every PRD, strategy doc and answer comes back
+            grounded in your product, <strong>with receipts</strong>. Skills and
+            workflows included. One guided sitting to build your brain; compounding from
+            day one.
           </p>
           <div className="hero-actions">
-            <Link className="btn-primary" to="/phase-1/setup">
-              Explore the clickable prototype
-            </Link>
-            <a className="btn-secondary" href="#phases">
-              See the 3 phases
-            </a>
+            <EmailCapture />
+          </div>
+          <div className="hero-secondary">
+            <Link to="/phase-1/setup">See the 13-screen prototype &rarr;</Link>
           </div>
           <div className="hero-meta">
-            plain markdown &middot; no vector DB &middot; commits locally, never pushes
+            your brain is plain markdown in your repo &middot; no vector DB &middot;
+            commits locally &mdash; never pushed anywhere you don&rsquo;t control
           </div>
           <div className="pillars" aria-label="The pillars of PM OS">
-            <span className="pillar" title="Phase 1 · PM Onboarding">Context</span>
-            <span className="pillar" title="Phase 1 · PM Onboarding">Skills</span>
-            <span className="pillar" title="Phase 1 · PM Onboarding">Workflows</span>
-            <span className="pillar" title="Phase 1 · PM Onboarding">Automation</span>
-            <span className="pillar brain" title="Phase 2 · PM Brain">+ Second Brain</span>
+            <span className="pillar brain" title="Memory with provenance">Memory · receipts</span>
+            <span className="pillar" title="Context files, seeded in one sitting">Context</span>
+            <span className="pillar" title="Skills that cite the brain">Skills</span>
+            <span className="pillar" title="Chained workflows">Workflows</span>
+            <span className="pillar" title="Agents and loops">Automation</span>
           </div>
           <div className="phase-path" aria-label="Rollout path">
-            01 Onboard <b>(free)</b> &rarr; 02 Remember <b>(add-on)</b> &rarr; 03 Scale{" "}
-            <b>(teams)</b> &rarr; 04 Self-learn <b>(roadmap)</b>
+            01 Remember <b>(free to start)</b> &rarr; 02 Create <b>(skills free)</b>{" "}
+            &rarr; 03 Share <b>(teams)</b>
           </div>
 
           <div className="mockup-wrap" aria-hidden="true">
@@ -205,10 +158,6 @@ export default function Landing() {
           <div className="sec-lbl">The context tax</div>
           <h2
             id="problem-h"
-            data-pretext="true"
-            contentEditable
-            suppressContentEditableWarning
-            spellCheck={false}
           >
             Most teams use AI as a chat box. The real problem, information overload, keeps compounding.
           </h2>
@@ -248,65 +197,61 @@ export default function Landing() {
 
         {/* PHASES */}
         <section className="section" id="phases" aria-labelledby="phases-h">
-          <div className="sec-lbl">The three phases</div>
+          <div className="sec-lbl">What you get</div>
           <h2
             id="phases-h"
-            data-pretext="true"
-            contentEditable
-            suppressContentEditableWarning
-            spellCheck={false}
           >
-            Three phases. One OS.
+            Remember. Create. Share.
           </h2>
           <p className="lead">
-            Start free with onboarding. Add the brain when you're ready to remember
-            everything. Scale it to your org.
+            Start free: your first 25 memories, the guided brain-building interview, and
+            every skill. Upgrade when your brain outgrows it.
           </p>
 
           <div className="phase-grid">
             <article className="phase">
               <div className="phase-top">
-                <span className="phase-num">PHASE 01</span>
-                <span className="badge free">Free</span>
+                <span className="phase-num">01 · REMEMBER</span>
+                <span className="badge free">Free to start</span>
               </div>
-              <h3>PM Onboarding</h3>
-              <div className="phase-tag">Your AI teammate, preloaded</div>
-              <p>Write your context once &mdash; company, product, personas, competitors, goals &mdash; then run curated skills for discovery, strategy, prioritization, PRDs and roadmapping.</p>
+              <h3>Seed your brain</h3>
+              <div className="phase-tag">One guided sitting, no cold start</div>
+              <p>A guided interview plus your existing artifacts &mdash; Notion exports, Jira boards, transcripts &mdash; become a sourced, cited knowledge base in one sitting. Skills read it automatically from the first run.</p>
               <details className="fold">
                 <summary>What's inside</summary>
                 <ul>
-                  <li>Context Builder + Context Health</li>
-                  <li>Skills Library, Skill Builder, orchestration</li>
-                  <li>Workflows and agents that automate tasks</li>
-                  <li>Personal branding, built in</li>
+                  <li>Guided brain-building interview</li>
+                  <li>Instant import: Notion, Jira, transcripts</li>
+                  <li>Provenance on every claim</li>
+                  <li>Context health + drift flags</li>
                 </ul>
               </details>
-              <Link className="phase-cta" to="/phase-1/setup">Open Phase 1 &rarr;</Link>
+              <Link className="phase-cta" to="/phase-1/setup">See it in the prototype &rarr;</Link>
             </article>
 
             <article className="phase">
               <div className="phase-top">
-                <span className="phase-num">PHASE 02</span>
-                <span className="badge paid">Paid add-on</span>
+                <span className="phase-num">02 · CREATE</span>
+                <span className="badge free">Skills · free</span>
               </div>
-              <h3>PM Brain</h3>
-              <div className="phase-tag">A second brain for product work</div>
-              <p>Everything you capture becomes structured knowledge: auto-summarize, distill, remember. Ask questions, get cited answers, and watch a knowledge graph connect meetings, docs and decisions.</p>
+              <h3>Skills that cite</h3>
+              <div className="phase-tag">Evidence in, receipts out</div>
+              <p>Run PM skills &mdash; PRDs, discovery, strategy, meeting prep &mdash; that load your real context first and cite the brain files they used. Every run writes back, so the memory compounds. Unlimited memory and connectors on Pro.</p>
               <details className="fold">
                 <summary>What's inside</summary>
                 <ul>
-                  <li>Memory with provenance on every claim</li>
+                  <li>Cited answers &mdash; every claim links to its source</li>
                   <li>Knowledge graph of people, themes, decisions</li>
-                  <li>Connectors: Slack, Jira, Notion and more</li>
-                  <li>Daily priorities from live patterns</li>
+                  <li>Connectors: Slack, Jira, Notion and more <span className="badge paid">Pro</span></li>
+                  <li>Weekly sweep: drift + contradiction flags</li>
                 </ul>
               </details>
-              <Link className="phase-cta" to="/phase-2/dashboard">Open Phase 2 &rarr;</Link>
+              <Link className="phase-cta" to="/phase-2/dashboard">See it in the prototype &rarr;</Link>
             </article>
 
             <article className="phase">
               <div className="phase-top">
-                <span className="phase-num">PHASE 03</span>
+                <span className="phase-num">03 · SHARE</span>
                 <span className="badge teams">Teams</span>
               </div>
               <h3>Scale to the Org</h3>
@@ -320,13 +265,14 @@ export default function Landing() {
                   <li>Adoption and impact dashboard</li>
                 </ul>
               </details>
-              <Link className="phase-cta" to="/phase-3/org">Open Phase 3 &rarr;</Link>
+              <Link className="phase-cta" to="/phase-3/org">See it in the prototype &rarr;</Link>
             </article>
           </div>
 
           <div className="roadmap-strip">
-            <span className="badge roadmap">Phase 4 &middot; on the roadmap</span>
-            Recursive loops + self-learning: toward a true self-learning OS for the whole company.
+            <span className="badge roadmap">Next &middot; in design</span>
+            A weekly drift report that compares what your team shipped against what you
+            decided &mdash; and flags the drift, with receipts.
           </div>
         </section>
 
@@ -335,16 +281,12 @@ export default function Landing() {
         {/* BRAIN ANATOMY */}
         <section className="section" id="brain" aria-labelledby="brain-h">
           <div className="sec-lbl">
-            The PM Brain<span className="phase-chip">Phase 2 &middot; PM Brain</span>
+            The PM Brain<span className="phase-chip">Memory layer</span>
           </div>
           <h2
             id="brain-h"
-            data-pretext="true"
-            contentEditable
-            suppressContentEditableWarning
-            spellCheck={false}
           >
-            A second brain made of markdown. Grep-able by you, readable by any AI.
+            A memory with receipts. Grep-able by you, readable by any AI.
           </h2>
           <p className="lead">
             No embeddings, no retrieval tricks. Just an opinionated folder structure with
@@ -390,14 +332,10 @@ export default function Landing() {
         {/* HOW IT WORKS / THE LOOP */}
         <section className="section" id="how" aria-labelledby="how-h">
           <div className="sec-lbl">
-            How it works<span className="phase-chip">Phase 2 &middot; PM Brain</span>
+            How it works<span className="phase-chip">The loop</span>
           </div>
           <h2
             id="how-h"
-            data-pretext="true"
-            contentEditable
-            suppressContentEditableWarning
-            spellCheck={false}
           >
             The brain has one loop. Every task runs through it.
           </h2>
@@ -457,16 +395,12 @@ export default function Landing() {
         {/* SKILLS */}
         <section className="section" id="skills" aria-labelledby="skills-h">
           <div className="sec-lbl">
-            The skill layer<span className="phase-chip">Phase 1 &middot; PM Onboarding</span>
+            The skill layer<span className="phase-chip">Free &middot; reads the brain</span>
           </div>
           <div className="skills-head">
             <h2
               id="skills-h"
               style={{ marginBottom: 0 }}
-              data-pretext="true"
-              contentEditable
-              suppressContentEditableWarning
-              spellCheck={false}
             >
               Frameworks, not blank pages.
             </h2>
@@ -534,10 +468,6 @@ export default function Landing() {
           <div className="sec-lbl">Inside the prototype</div>
           <h2
             id="proto-h"
-            data-pretext="true"
-            contentEditable
-            suppressContentEditableWarning
-            spellCheck={false}
           >
             Click through all three phases today.
           </h2>
@@ -676,8 +606,8 @@ export default function Landing() {
         {/* COMPOSE */}
         <section className="section" aria-label="How the brain and skills compose">
           <div className="compose">
-            <h3>The skill is <em>how to do the work</em> once. The brain is <em>what you know</em> across all the times you did it.</h3>
-            <p>PM Brain is the memory layer. PM Skills are the workflow modules. They compose &mdash; a skill runs the framework, the brain supplies the context and remembers the result.</p>
+            <h3>Skill packs give your AI <em>instructions</em>. PM OS gives it <em>evidence</em>.</h3>
+            <p>Instructions are everywhere &mdash; free, $49, $39 a month. A cited memory of <em>your</em> product exists nowhere else. The skill is how to do the work once; the brain is what you know across all the times you did it. They compose &mdash; a skill runs the framework, the brain supplies the context and remembers the result.</p>
           </div>
         </section>
 
@@ -685,19 +615,23 @@ export default function Landing() {
         <section className="cta-section" aria-labelledby="cta-h">
           <h2
             id="cta-h"
-            data-pretext="true"
-            contentEditable
-            suppressContentEditableWarning
-            spellCheck={false}
           >
             Stop briefing your AI from memory.
           </h2>
-          <p>Start with Phase 1 &mdash; it's free. Build your PM Brain in one guided sitting and take it to any AI.</p>
+          <p>
+            Free while in research preview: the guided interview, your first project's
+            brain, and every skill. Runs on the Claude subscription you already have.
+          </p>
           <div className="cta-actions">
-            <Link className="btn-primary" to="/phase-1/setup">Explore the clickable prototype</Link>
-            <a className="btn-secondary" href="https://github.com/vivekally/pm-os-landing">View on GitHub</a>
+            <EmailCapture compact />
           </div>
-          <div className="fine">research preview &middot; your brain commits locally &middot; never pushed anywhere you don't control</div>
+          <div className="cta-secondary">
+            <Link to="/phase-1/setup">Explore the clickable prototype &rarr;</Link>
+          </div>
+          <div className="fine">
+            research preview &middot; your brain commits locally &middot; never pushed
+            anywhere you don't control &middot; <a href={GITHUB_URL}>GitHub</a>
+          </div>
         </section>
       </main>
 
@@ -705,7 +639,7 @@ export default function Landing() {
         <div className="footer-inner">
           <span style={{ fontFamily: "'JetBrains Mono', monospace", color: "var(--accent)" }}>pm-os.app</span>
           <span>
-            <a href="#phases">The 3 phases</a> &middot; <a href="#brain">The Brain</a> &middot;{" "}
+            <a href="#phases">What you get</a> &middot; <a href="#brain">The Brain</a> &middot;{" "}
             <a href="#skills">Skills</a> &middot; <a href="#prototype">Prototype</a>
           </span>
           <span>Research preview &middot; 2026</span>
