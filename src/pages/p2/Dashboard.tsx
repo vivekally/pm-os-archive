@@ -15,7 +15,7 @@ export default function Dashboard() {
       <PageHead
         title="PM Brain"
         sub="Think → Remember → Create. Everything captured this week, auto-summarized and distilled into structured knowledge."
-        right={<Badge tone="amber">Phase 2 · Paid add-on</Badge>}
+        right={<Badge tone="amber">Pro · unlimited memory</Badge>}
       />
 
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">

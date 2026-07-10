@@ -3,7 +3,7 @@ import { Badge } from "./Ui";
 
 const phases = [
   { id: "phase-1", label: "Phase 1", name: "PM Onboarding", tier: "Free", tierTone: "green" as const },
-  { id: "phase-2", label: "Phase 2", name: "PM Brain", tier: "Add-on", tierTone: "amber" as const },
+  { id: "phase-2", label: "Phase 2", name: "PM Brain", tier: "Pro", tierTone: "amber" as const },
   { id: "phase-3", label: "Phase 3", name: "Scale to Org", tier: "Teams", tierTone: "slate" as const },
 ];
 
@@ -93,7 +93,7 @@ export default function Shell() {
               <span className="w-4 text-center font-mono text-xs">◈</span>
               PM Brain
               <span className="ml-auto">
-                <Badge tone="amber">add-on</Badge>
+                <Badge tone="amber">Pro</Badge>
               </span>
             </Link>
           )}
@@ -102,9 +102,9 @@ export default function Shell() {
         <div className="mt-auto space-y-3">
           {current.id === "phase-1" && (
             <div className="glass p-3 text-xs leading-relaxed text-slate-400">
-              <span className="font-semibold text-white">Free plan.</span> PM Onboarding
-              (context + skills + workflows + automation) is free. PM Brain is a paid
-              add-on.
+              <span className="font-semibold text-white">Free to start.</span> Every
+              skill is free, plus your first 25 memories. Pro unlocks unlimited memory,
+              connectors and the weekly sweep.
               <Link
                 to="/phase-2"
                 className="mt-2 block rounded bg-accent px-3 py-1.5 text-center font-semibold text-ink transition hover:opacity-90"

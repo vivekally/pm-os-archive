@@ -9,7 +9,7 @@ export default function Setup() {
       <PageHead
         title="Welcome to PM OS"
         sub="Write your product knowledge once, into simple files the AI reads automatically. Four steps and your team is onboarded."
-        right={<Badge tone="green">Phase 1 · Free</Badge>}
+        right={<Badge tone="green">Free to start</Badge>}
       />
 
       <div className="glass mb-6 p-5">
